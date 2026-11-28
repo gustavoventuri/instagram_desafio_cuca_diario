@@ -1,0 +1,93 @@
+[
+  {
+    "emoji": "☀️",
+    "pergunta": "A luz do Sol chega na Terra na hora?",
+    "resposta": "Não: leva 8 minutos!",
+    "explicacao": [
+      "O Sol fica a cerca de 150 milhões de km da Terra.",
+      "Mesmo indo à velocidade da luz, ela leva uns 8 minutos e 20 segundos para chegar.",
+      "Então, quando você olha para o Sol, vê como ele era 8 minutos atrás."
+    ],
+    "fonte": "Smithsonian (Air and Space)",
+    "fonte_url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
+    "legenda": "A luz que bate em você agora saiu do Sol 8 minutos atrás ☀️ Você sabia? Comenta 👇"
+  },
+  {
+    "emoji": "🦩",
+    "pergunta": "Por que o flamingo é rosa?",
+    "resposta": "Por causa da comida!",
+    "explicacao": [
+      "Ele come algas e pequenos camarões cheios de pigmentos chamados carotenoides.",
+      "O corpo do flamingo deposita esses pigmentos nas penas.",
+      "Os filhotes nascem cinza e só ficam rosa com o tempo, conforme comem."
+    ],
+    "fonte": "Britannica",
+    "fonte_url": "https://www.britannica.com/story/why-are-flamingos-pink",
+    "legenda": "Flamingo é rosa porque come camarão e algas 🦩 Marca alguém que ia gostar de saber disso 👇"
+  },
+  {
+    "emoji": "👂",
+    "pergunta": "Onde fica o menor osso do corpo?",
+    "resposta": "Dentro do ouvido!",
+    "explicacao": [
+      "Ele se chama estribo e mede só uns 3 milímetros.",
+      "É um dos três ossinhos do ouvido médio, junto com o martelo e a bigorna.",
+      "Ele passa as vibrações do som para a parte interna do ouvido."
+    ],
+    "fonte": "Cleveland Clinic",
+    "fonte_url": "https://my.clevelandclinic.org/health/body/ossicles",
+    "legenda": "O menor osso do seu corpo está escutando você agora 👂 Comenta se você já sabia 👇"
+  },
+  {
+    "emoji": "🦋",
+    "pergunta": "Já acharam um inseto num computador?",
+    "resposta": "Já, uma mariposa!",
+    "explicacao": [
+      "Em 1947, a equipe do computador Mark II, em Harvard, achou uma mariposa presa numa peça.",
+      "Ela foi colada no caderno de registro com a nota: primeiro caso real de bug encontrado.",
+      "Esse caderno, com a mariposa, hoje faz parte do acervo do Smithsonian."
+    ],
+    "fonte": "Smithsonian (NMAH)",
+    "fonte_url": "https://www.si.edu/object/log-book-computer-bug:nmah_334663",
+    "legenda": "O primeiro bug de verdade tinha asas 🦋💻 Marca aquele amigo que vive brigando com o computador 👇"
+  },
+  {
+    "emoji": "⚡",
+    "pergunta": "O raio é mais quente que o Sol?",
+    "resposta": "É, bem mais quente!",
+    "explicacao": [
+      "Um raio pode esquentar o ar em volta a uns 28 mil °C em uma fração de segundo.",
+      "A superfície do Sol fica perto de 5.500 °C.",
+      "Ou seja, o raio chega a ser umas 5 vezes mais quente que a superfície do Sol."
+    ],
+    "fonte": "NOAA (National Weather Service)",
+    "fonte_url": "https://www.weather.gov/safety/lightning-temperature",
+    "legenda": "Um raio é mais quente que a superfície do Sol ⚡ Você sabia? Comenta \"sabia\" ou \"não sabia\" 👇"
+  },
+  {
+    "emoji": "🌊",
+    "pergunta": "O Everest caberia no fundo do mar?",
+    "resposta": "Caberia, e sobraria!",
+    "explicacao": [
+      "O ponto mais fundo do oceano fica na Fossa das Marianas, a quase 11 km de profundidade.",
+      "O Monte Everest tem cerca de 8,8 km de altura.",
+      "Se ele fosse colocado lá, o topo ainda ficaria a mais de 1,6 km da superfície."
+    ],
+    "fonte": "NOAA",
+    "fonte_url": "https://www.ncei.noaa.gov/node/239",
+    "legenda": "O mar é mais fundo do que o Everest é alto 🌊🏔️ Marca alguém que tem medo do fundo do mar 👇"
+  },
+  {
+    "emoji": "🌤️",
+    "pergunta": "Por que o céu é azul?",
+    "resposta": "O ar espalha o azul!",
+    "explicacao": [
+      "A luz do Sol tem todas as cores, e cada uma viaja em ondas de tamanho diferente.",
+      "As moléculas do ar espalham muito mais a luz azul, de ondas curtas.",
+      "Por isso o azul chega aos nossos olhos vindo de todas as direções do céu."
+    ],
+    "fonte": "NASA Space Place",
+    "fonte_url": "https://spaceplace.nasa.gov/blue-sky/",
+    "legenda": "Não é o reflexo do mar: é o ar espalhando a luz azul 🌤️ Comenta o que você achava que era 👇"
+  }
+]
