@@ -74,7 +74,17 @@
       "link": "https://www.instagram.com/reel/DgQsYGuzE4-/",
       "quando": "2026-11-27T21:55:29Z",
       "via": "api"
+    },
+    {
+      "num": 3,
+      "serie": "curiosidades",
+      "tipo": "reel",
+      "desafio": "curiosidades",
+      "media_id": "18110177366364025",
+      "link": "https://www.instagram.com/reel/DgSgT7MRPXw/",
+      "quando": "2026-11-28T14:48:30Z",
+      "via": "api"
     }
   ],
-  "proximo_curiosidades": 3
+  "proximo_curiosidades": 4
 }
