@@ -29,13 +29,14 @@ Gera e publica 1 desafio por dia no Instagram (18:47, horário de Brasília) usa
 - Para pausar: *Actions → Publicar desafio do dia → ⋯ → Disable workflow*.
 - Para mudar o horário: edite o `cron` em `publicar.yml`. O horário é em UTC (Brasília = UTC−3).
 
-## Respostas automáticas aos comentários (no celular, com o Fly)
+## Respostas automáticas aos comentários (no celular, com o Mule)
 
-Ficam na pasta `celular/` e rodam no Termux do celular servidor, usando o Fly (Llama 3.2 1B local):
+Ficam na pasta `celular/` e rodam no Termux do celular servidor, usando o Mule (modelo local de ~3B):
 
 - **Agenda:** a cada 10 minutos na 1ª hora depois do post, e 1 vez por hora até a 7ª hora.
 - **Respostas neutras:** agradecem, incentivam e convidam a seguir. Nunca dizem se a pessoa acertou.
-- **Filtros:** spam, links, ofensas e política são ignorados. Se o Fly gerar algo estranho, o robô usa uma frase pronta.
+- **Marcação:** toda resposta começa com `@conta` da pessoa.
+- **Filtros:** spam, links, ofensas e política são ignorados. Se o Mule gerar algo estranho, o robô usa uma frase pronta.
 
 Instalação no Termux:
 ```

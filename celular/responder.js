@@ -1,4 +1,4 @@
-// Robo de respostas do @quebra.cuca.diario - roda no celular (Termux) usando o Fly (Llama 3.2 1B local).
+// Robo de respostas do @quebra.cuca.diario - roda no celular (Termux) usando o agente Mule (modelo local de ~3B).
 //
 // Agenda (o laco chama este script a cada 10 minutos):
 //   1a hora depois do post: a cada 10 min | da 1a a 7a hora: 1x por hora | depois: ignora
@@ -22,7 +22,7 @@ const cfg = k => process.env[k] || ENV[k] || ''
 const IG_TOKEN = cfg('IG_TOKEN')
 const IG_USER_ID = cfg('IG_USER_ID')
 const REPO_RAW = cfg('REPO_RAW') || 'https://raw.githubusercontent.com/gustavoventuri/instagram_desafio_cuca_diario/main'
-const PORTA = Number(cfg('FLY_PORTA') || 8095)
+const PORTA = Number(cfg('MULE_PORTA') || 8096)
 const API = 'https://graph.facebook.com/v25.0'
 const MAX_POR_EXECUCAO = 25
 const LOG = path.join(DIR, 'respostas.log')
@@ -45,71 +45,85 @@ async function ig (metodo, caminho, params = {}) {
   return j
 }
 
-// ---------------------------------------------------------------- Fly (llama-server sob demanda)
+// ---------------------------------------------------------------- Mule (llama-server sob demanda)
 function acha (nomes, raizes) {
   for (const n of nomes) {
     try { const p = execSync(`command -v ${n}`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); if (p) return p } catch {}
   }
   for (const r of raizes) {
-    try {
-      const p = execSync(`find ${r} -maxdepth 6 -name "${nomes[0]}" -type f 2>/dev/null | head -1`).toString().trim()
-      if (p) return p
-    } catch {}
+    for (const n of nomes) {
+      try {
+        const p = execSync(`find ${r} -maxdepth 6 -name "${n}" -type f 2>/dev/null | head -1`).toString().trim()
+        if (p) return p
+      } catch {}
+    }
   }
   return ''
 }
 
 let servidor = null
-async function ligaFly () {
-  if (await flyOnline()) return
+async function ligaMule () {
+  if (await muleOnline()) return
   const home = process.env.HOME
   const bin = cfg('LLAMA_SERVER') || acha(['llama-server'], [home])
-  const modelo = cfg('FLY_MODELO') || acha(['Llama-3.2-1B-Instruct-Q4_K_M.gguf'], [home])
+  const modelo = cfg('MULE_MODELO') || acha(['Llama-3.2-3B-Instruct*.gguf', '*3B*Instruct*.gguf', '*3.5B*.gguf', '*3B*.gguf'], [home])
   if (!bin) throw new Error('llama-server nao encontrado (defina LLAMA_SERVER no .env)')
-  if (!modelo) throw new Error('modelo do Fly nao encontrado (defina FLY_MODELO no .env)')
+  if (!modelo) throw new Error('modelo do Mule nao encontrado (defina MULE_MODELO no .env)')
   servidor = spawn(bin, ['-m', modelo, '--port', String(PORTA), '--host', '127.0.0.1', '-c', '2048', '-t', '4'],
     { stdio: 'ignore' })
-  for (let i = 0; i < 60; i++) { await sleep(1000); if (await flyOnline()) return }
-  throw new Error('o Fly nao subiu em 60s')
+  for (let i = 0; i < 120; i++) { await sleep(1000); if (await muleOnline()) return }
+  throw new Error('o Mule nao subiu em 120s')
 }
-async function flyOnline () {
+async function muleOnline () {
   try { return (await fetch(`http://127.0.0.1:${PORTA}/health`)).ok } catch { return false }
 }
-function desligaFly () { if (servidor) { servidor.kill(); servidor = null } }
+function desligaMule () { if (servidor) { servidor.kill(); servidor = null } }
 
 const RESERVAS = [
-  'Valeu por participar! 🧩 Amanhã tem desafio novo, fica de olho!',
-  'Obrigado pelo comentário! 🙌 Marca aquele amigo que se acha bom nisso.',
-  'Adoramos ver você por aqui! 🧠 Segue o perfil pra não perder o próximo desafio.',
-  'Boa! 😄 Desafia um amigo e vê quem é mais rápido.'
+  'valeu por participar! 🧩 Amanhã tem desafio novo, fica de olho!',
+  'obrigado pelo comentário! 🙌 Marca aquele amigo que se acha bom nisso.',
+  'adoramos ver você por aqui! 🧠 Segue o perfil pra não perder o próximo.',
+  'boa! 😄 Desafia um amigo e vê quem é mais rápido.'
 ]
 const PROIBIDO = /(acert|errou|errad|corret|incorret|a resposta é|resposta certa|resposta correta|linha \d|coluna \d|#|https?:|www\.)/i
+
+// garante que a resposta comece marcando a pessoa: "@conta, ..."
+function marca (usuario, txt) {
+  const t = String(txt || '').replace(new RegExp(`^\\s*@${usuario}\\b[\\s,:!-]*`, 'i'), '').replace(/@\w[\w.]*/g, '').replace(/\s+/g, ' ').trim()
+  const corpo = t ? t.charAt(0).toLowerCase() + t.slice(1) : t
+  return `@${usuario} ${corpo}`.trim()
+}
 
 function limpa (txt) {
   let t = String(txt || '').replace(/^["'\s]+|["'\s]+$/g, '').replace(/\s+/g, ' ')
   const frases = t.match(/[^.!?]+[.!?]*/g) || []
-  t = frases.slice(0, 2).join(' ').trim().slice(0, 200)
+  t = frases.slice(0, 3).join(' ').trim().slice(0, 260)
   return t
 }
 
-async function fly (usuario, comentario) {
+async function mule (usuario, comentario, serie) {
+  const tema = serie === 'curiosidades'
+    ? 'O post é uma curiosidade do dia (um fato surpreendente). Reaja ao que a pessoa escreveu, mostre que a curiosidade também surpreendeu você e convide a pessoa a seguir para a próxima.'
+    : 'O post é um desafio de lógica do dia. Reaja ao que a pessoa escreveu (tempo, dificuldade, dúvida, brincadeira), incentive e convide a marcar um amigo para competir.'
   const r = await fetch(`http://127.0.0.1:${PORTA}/v1/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      temperature: 0.6,
-      max_tokens: 70,
+      temperature: 0.7,
+      max_tokens: 90,
       messages: [
-        { role: 'system', content: 'Você é o perfil de Instagram @quebra.cuca.diario, que posta 1 desafio de lógica por dia. Responda comentários em português do Brasil com UMA frase curta, simpática e animada, com no máximo 1 emoji. Apenas agradeça, incentive ou convide a seguir o perfil ou marcar um amigo. Nunca diga se a pessoa acertou ou errou, nunca revele respostas, nunca use hashtags nem links.' },
-        { role: 'user', content: 'Comentário de @ana: "achei em 3 segundos!"' },
-        { role: 'assistant', content: 'Que rapidez, Ana! ⚡ Marca um amigo pra ver se ele bate seu tempo.' },
-        { role: 'user', content: 'Comentário de @joao: "muito difícil esse"' },
-        { role: 'assistant', content: 'Esse era dos bons mesmo! 💪 Amanhã tem outro, não desiste.' },
-        { role: 'user', content: `Comentário de @${usuario}: "${comentario.slice(0, 300)}"` }
+        { role: 'system', content: `Você cuida do perfil de Instagram @quebra.cuca.diario, que posta desafios de lógica e curiosidades. Responda cada comentário em português do Brasil, em tom de conversa, simpático e animado, com 1 ou 2 frases curtas e no máximo 1 emoji. ${tema} Responda ao conteúdo do comentário de forma específica, sem frases genéricas. Não escreva o @ da pessoa (ele é adicionado depois). Nunca diga se a pessoa acertou ou errou, nunca revele respostas, não use hashtags nem links. Se for só um emoji ou elogio, agradeça com carinho.` },
+        { role: 'user', content: 'Comentário: "achei em 3 segundos!"' },
+        { role: 'assistant', content: 'Que rapidez! ⚡ Marca um amigo pra ver se ele bate esse tempo.' },
+        { role: 'user', content: 'Comentário: "muito difícil esse, travei"' },
+        { role: 'assistant', content: 'Esse era dos bons mesmo! 💪 Respira, tenta de novo com calma e volta amanhã pro próximo.' },
+        { role: 'user', content: 'Comentário: "não sabia disso, que loucura"' },
+        { role: 'assistant', content: 'Também fiquei de queixo caído quando descobri! 🤯 Segue o perfil que tem curiosidade nova todo dia.' },
+        { role: 'user', content: `Comentário: "${comentario.slice(0, 300)}"` }
       ]
     })
   })
-  if (!r.ok) throw new Error(`Fly respondeu ${r.status}`)
+  if (!r.ok) throw new Error(`Mule respondeu ${r.status}`)
   const j = await r.json()
   return limpa(j.choices?.[0]?.message?.content)
 }
@@ -152,10 +166,11 @@ async function principal () {
       if ((c.replies?.data || []).some(r => r.username === conta)) continue
       const motivo = ignorar(c.text || '')
       if (motivo) { log(`#${p.num} ignorado (${motivo}) @${c.username}: ${JSON.stringify((c.text || '').slice(0, 60))}`); continue }
-      await ligaFly()
+      await ligaMule()
       let resp = ''
-      try { resp = await fly(c.username, c.text || '') } catch (e) { log(`Fly falhou: ${e.message}`) }
+      try { resp = await mule(c.username, c.text || '', p.serie) } catch (e) { log(`Mule falhou: ${e.message}`) }
       if (!resp || resp.length < 8 || PROIBIDO.test(resp)) resp = RESERVAS[Math.floor(Math.random() * RESERVAS.length)]
+      resp = marca(c.username, resp)
       await ig('POST', `${c.id}/replies`, { message: resp })
       log(`#${p.num} respondeu @${c.username}: ${JSON.stringify((c.text || '').slice(0, 60))} -> ${JSON.stringify(resp)}`)
       feitas++
@@ -167,4 +182,4 @@ async function principal () {
 
 principal()
   .catch(e => { log(`ERRO: ${e.message}`); process.exitCode = 1 })
-  .finally(desligaFly)
+  .finally(desligaMule)
