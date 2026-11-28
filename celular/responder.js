@@ -85,6 +85,18 @@ const RESERVAS = [
   'adoramos ver você por aqui! 🧠 Segue o perfil pra não perder o próximo.',
   'boa! 😄 Desafia um amigo e vê quem é mais rápido.'
 ]
+// comentario que e so um palpite de resposta (coordenadas linha/coluna, "6/12", "C3", "linha 6 coluna 12")
+// resposta simples: so o @ e um emoji de incentivo
+const PALPITES = ['🔥', '🙌', '👏', '💪', '🚀', '⚡', '😎', '🤜🤛']
+function pareceResposta (texto) {
+  const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^\x20-\x7e]/g, ' ') // tira emojis
+    .replace(/\b(resposta|minha|e|eh|na|no|linha|linhas|lin|coluna|colunas|col|l|c|x|y|posicao|quadrado|casa)\b/g, ' ')
+    .replace(/\b[lc](?=\d)/g, ' ') // "L6 C12"
+  if (!/\d/.test(t) || t.trim().length > 30) return false
+  return /^[\s\d\/\\,;:.()\[\]\-xa-h]*$/.test(t)
+}
+
 const PROIBIDO = /(acert|errou|errad|corret|incorret|a resposta é|resposta certa|resposta correta|linha \d|coluna \d|#|https?:|www\.)/i
 
 // garante que a resposta comece marcando a pessoa: "@conta, ..."
@@ -166,6 +178,14 @@ async function principal () {
       if ((c.replies?.data || []).some(r => r.username === conta)) continue
       const motivo = ignorar(c.text || '')
       if (motivo) { log(`#${p.num} ignorado (${motivo}) @${c.username}: ${JSON.stringify((c.text || '').slice(0, 60))}`); continue }
+      if (p.serie !== 'curiosidades' && pareceResposta(c.text)) {
+        const resp = marca(c.username, PALPITES[Math.floor(Math.random() * PALPITES.length)])
+        await ig('POST', `${c.id}/replies`, { message: resp })
+        log(`#${p.num} respondeu palpite @${c.username}: ${JSON.stringify((c.text || '').slice(0, 60))} -> ${JSON.stringify(resp)}`)
+        feitas++
+        await sleep(3000)
+        continue
+      }
       await ligaMule()
       let resp = ''
       try { resp = await mule(c.username, c.text || '', p.serie) } catch (e) { log(`Mule falhou: ${e.message}`) }
