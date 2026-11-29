@@ -18,6 +18,8 @@ W, H, FPS = 1080, 1920, 30
 ROXO_FORTE = (120, 60, 230)
 CINZA = (110, 100, 150)
 CARD = (60, 430, 1020, 1540)
+# o publico sai em ~5s nos desafios de logica (retencao ~25% com 15s): cronometro mais curto
+SEGUNDOS_LOGICA = 10
 ROTULO_FIXO = None  # ex.: "BÔNUS" nos Shorts, no lugar de "DESAFIO #NNN"
 
 
@@ -80,7 +82,7 @@ def faixa_resposta(img, linha1, linha2):
 
 
 # ---------------------------------------------------------------- formas (4 incognitas)
-def reel_formas(dados, num, pasta, segundos=15):
+def reel_formas(dados, num, pasta, segundos=SEGUNDOS_LOGICA):
     a, b, c, dd = dados["a"], dados["b"], dados["c"], dados["d"]
     # desafio
     img = fundo(W, H)
@@ -150,7 +152,7 @@ def desenha_triangulo(d, cx, cy, a, b, c, centro, cor_centro=TINTA):
     d.text((cx, cy + 40), str(centro), font=fonte("Black", 86), fill=cor_centro, anchor="mm")
 
 
-def reel_triangulos(dados, num, pasta, segundos=15):
+def reel_triangulos(dados, num, pasta, segundos=SEGUNDOS_LOGICA):
     centros = [(295, 720), (785, 720), (295, 1240), (785, 1240)]
 
     def quadro(revela):
@@ -158,7 +160,7 @@ def reel_triangulos(dados, num, pasta, segundos=15):
         if revela:
             cabecalho(img, num, f"Resposta: {dados['resposta']}", f"Regra: {dados['regra']}")
         else:
-            cabecalho(img, num, "Qual número falta?", "Só gênios acham em 15 segundos")
+            cabecalho(img, num, "Qual número falta?", f"Só gênios acham em {segundos} segundos")
         d = cartao(img, CARD)
         for k, ((a, b, c, v), (x, y)) in enumerate(zip(dados["tri"], centros)):
             if k == 3:
@@ -174,7 +176,7 @@ def reel_triangulos(dados, num, pasta, segundos=15):
 
 
 # ---------------------------------------------------------------- sequencias
-def reel_sequencia(seq, dica, regra, num, pasta, segundos=15):
+def reel_sequencia(seq, dica, regra, num, pasta, segundos=SEGUNDOS_LOGICA):
     pos = [(195, 760), (425, 760), (655, 760), (885, 760), (310, 1020), (540, 1020), (770, 1020)]
 
     def quadro(revela):

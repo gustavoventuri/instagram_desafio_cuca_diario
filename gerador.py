@@ -433,7 +433,8 @@ def legenda_seq():
 
 
 # ---------------------------------------------------------------- 1 post por vez (usado pelo robo)
-PLANO_SEMANAL = ["ache", "formas", "triangulos", "ache", "seq", "triangulos", "formas"]
+# ache tem a melhor retencao (~64% x ~25% dos desafios de logica): 3 de 7 dias, alternando com logica
+PLANO_SEMANAL = ["ache", "formas", "ache", "triangulos", "seq", "ache", "triangulos"]
 
 LEGENDA_FIM = "\n\nSiga @quebra.cuca.diario para 1 desafio novo por dia 🧩\n\n" + TAGS
 
@@ -455,7 +456,9 @@ def gera_um(num, pasta_base):
     pasta = os.path.join(pasta_base, f"{num:03d}")
     os.makedirs(pasta, exist_ok=True)
     if tipo == "ache":
-        par = rng.choice(PARES)
+        rng.choice(PARES)  # mantem a sequencia do rng (posicao do alvo)
+        # 7 e 20 sao primos entre si: percorre os 20 pares antes de repetir (evita o mesmo par na semana)
+        par = PARES[(num * 7) % len(PARES)]
         _, _, (l, c) = reel_ache(par, rng, num, pasta)
         resposta, legenda = f"'{par[1]}' linha {l}, coluna {c}", legenda_ache(par[0], par[1], l, c)
     elif tipo == "formas":
