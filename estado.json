@@ -1,5 +1,5 @@
 {
-  "proximo": 9,
+  "proximo": 10,
   "publicados": [
     {
       "num": 1,
@@ -103,6 +103,16 @@
       "media_id": "18290858992288704",
       "link": "https://www.instagram.com/reel/DgVFnpaq6Rr/",
       "quando": "2026-11-29T14:53:07Z",
+      "via": "api"
+    },
+    {
+      "num": 9,
+      "serie": "desafios",
+      "tipo": "reel",
+      "desafio": "triangulos",
+      "media_id": "17956122879338155",
+      "link": "https://www.instagram.com/reel/DgV11MzKWME/",
+      "quando": "2026-11-29T21:54:20Z",
       "via": "api"
     }
   ],
