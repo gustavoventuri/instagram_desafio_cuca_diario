@@ -1,0 +1,28 @@
+[
+  {
+    "emoji": "🧤",
+    "pergunta": "Qual é o maior órgão do corpo?",
+    "resposta": "A pele!",
+    "explicacao": [
+      "A pele cobre o corpo todo e é o maior órgão que temos.",
+      "Ela protege contra germes e ajuda a controlar a temperatura.",
+      "Também é pela pele que sentimos o toque, o frio e o calor."
+    ],
+    "fonte": "Cleveland Clinic",
+    "fonte_url": "https://my.clevelandclinic.org/health/body/10978-skin",
+    "legenda": "Você chutaria fígado ou pele? 🤔 Comenta aqui o seu palpite 👇"
+  },
+  {
+    "emoji": "🧅",
+    "pergunta": "Por que a cebola faz a gente chorar?",
+    "resposta": "Por causa de um gás!",
+    "explicacao": [
+      "Ao cortar a cebola, as células se rompem e liberam uma enzima.",
+      "Ela ajuda a formar um composto que vira gás e sobe até os olhos.",
+      "Os olhos ficam irritados e produzem lágrimas para se proteger."
+    ],
+    "fonte": "Library of Congress",
+    "fonte_url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+    "legenda": "Quem aí sempre chora picando cebola? 🧅 Marca aquele amigo que sofre na cozinha 👇"
+  }
+]
