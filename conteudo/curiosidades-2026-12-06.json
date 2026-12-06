@@ -1,0 +1,80 @@
+[
+  {
+    "emoji": "⏳",
+    "pergunta": "Vênus gira mais devagar do que viaja?",
+    "resposta": "Gira, sim!",
+    "explicacao": [
+      "Vênus leva 243 dias da Terra para dar uma volta em si mesmo.",
+      "Para dar a volta inteira no Sol, leva só 225 dias.",
+      "E ainda gira ao contrário da Terra e da maioria dos planetas."
+    ],
+    "fonte": "NASA Space Place",
+    "fonte_url": "https://spaceplace.nasa.gov/all-about-venus/",
+    "legenda": "Em Vênus, um giro completo demora mais que uma volta no Sol 🪐 Você imaginava? Comenta aqui 👇"
+  },
+  {
+    "emoji": "🧊",
+    "pergunta": "Que animal faz cocô em forma de cubo?",
+    "resposta": "O vombate!",
+    "explicacao": [
+      "O vombate é um marsupial que vive na Austrália.",
+      "Ele é o único animal conhecido que faz cocô quadradinho.",
+      "Partes mais elásticas do intestino moldam os cantos do cubo."
+    ],
+    "fonte": "National Geographic",
+    "fonte_url": "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped",
+    "legenda": "A natureza não para de surpreender 😂 Você já tinha ouvido falar do vombate? Conta aqui 👇"
+  },
+  {
+    "emoji": "👶",
+    "pergunta": "Bebê tem mais ossos que adulto?",
+    "resposta": "Tem: uns 300!",
+    "explicacao": [
+      "Um recém-nascido tem cerca de 300 ossos.",
+      "Com o crescimento, vários deles se juntam.",
+      "No fim, o esqueleto adulto fica com 206 ossos."
+    ],
+    "fonte": "Britannica",
+    "fonte_url": "https://www.britannica.com/one-good-fact/what-do-babies-have-more-of-than-adults",
+    "legenda": "Você já teve quase 100 ossos a mais do que tem hoje 🦴 Sabia disso? Comenta 👇"
+  },
+  {
+    "emoji": "🧱",
+    "pergunta": "Dá pra ver a Muralha da China do espaço?",
+    "resposta": "Quase nunca!",
+    "explicacao": [
+      "A Muralha é enorme, mas tem cor parecida com o terreno.",
+      "Da Lua, astronautas disseram que não dá para vê-la a olho nu.",
+      "Mesmo da Estação Espacial, ela só aparece às vezes."
+    ],
+    "fonte": "Britannica",
+    "fonte_url": "https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space",
+    "legenda": "Um dos mitos mais famosos da escola 🌍 Você também aprendeu que dava pra ver? Comenta 👇"
+  },
+  {
+    "emoji": "🦈",
+    "pergunta": "O que surgiu antes: tubarão ou árvore?",
+    "resposta": "O tubarão!",
+    "explicacao": [
+      "Os primeiros parentes dos tubarões têm mais de 400 milhões de anos.",
+      "As primeiras árvores só apareceram depois deles.",
+      "Ou seja: tubarões nadavam antes de existir floresta."
+    ],
+    "fonte": "Smithsonian",
+    "fonte_url": "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2016/07/29/diving-with-sharks-through-deep-time/",
+    "legenda": "Os tubarões nadavam antes de existir floresta 🦈🌳 Qual foi seu palpite? Comenta 👇"
+  },
+  {
+    "emoji": "🌙",
+    "pergunta": "A Lua está se afastando da Terra?",
+    "resposta": "Está: 3,8 cm/ano!",
+    "explicacao": [
+      "Todo ano a Lua fica cerca de 3,8 cm mais longe.",
+      "Os astronautas da Apollo deixaram espelhos na Lua.",
+      "Cientistas medem a distância com lasers que batem neles."
+    ],
+    "fonte": "NASA",
+    "fonte_url": "https://www.nasa.gov/missions/apollo/apollo-11/the-apollo-experiment-that-keeps-on-giving/",
+    "legenda": "Pouquinho por ano, mas sem parar 🌙 Você sabia disso? Comenta 👇"
+  }
+]

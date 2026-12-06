@@ -433,7 +433,37 @@ def legenda_seq():
 
 
 # ---------------------------------------------------------------- 1 post por vez (usado pelo robo)
-PLANO_SEMANAL = ["ache", "formas", "triangulos", "ache", "seq", "triangulos", "formas"]
+# 06/12/2026: "ache" tem mais views, mais comentarios e a melhor retencao (63% contra 25-30% de formas/triangulos),
+# entao passa de 2 para 3 dias por semana; "formas" (menos views e retencao) cai de 2 para 1. Sem dois tipos iguais seguidos.
+PLANO_SEMANAL = ["ache", "triangulos", "seq", "ache", "formas", "ache", "triangulos"]
+
+# Cronometro dos Reels de formas/triangulos/seq. O tempo medio assistido fica em ~5-6 s em qualquer duracao,
+# entao 15 s de espera deixavam a revelacao longe demais (06/12/2026: 15 -> 10 s).
+SEGUNDOS_REEL = 10
+
+
+def alvos_recentes(pasta_base, num, janela=14):
+    """Alvos do "ache" usados nos ultimos `janela` posts (para nao repetir o mesmo par na semana)."""
+    usados = set()
+    for n in range(max(1, num - janela), num):
+        p = os.path.join(pasta_base, f"{n:03d}", "post.json")
+        try:
+            with open(p) as fh:
+                it = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if it.get("desafio") == "ache":
+            if it.get("par"):
+                usados.add(tuple(it["par"]))
+            elif str(it.get("resposta", "")).startswith("'"):
+                usados.add(it["resposta"].split("'")[1])
+    return usados
+
+
+def escolhe_par(rng, pasta_base, num):
+    usados = alvos_recentes(pasta_base, num)
+    livres = [p for p in PARES if p not in usados and p[1] not in usados]
+    return rng.choice(livres or PARES)
 
 LEGENDA_FIM = "\n\nSiga @quebra.cuca.diario para 1 desafio novo por dia 🧩\n\n" + TAGS
 
@@ -455,7 +485,7 @@ def gera_um(num, pasta_base):
     pasta = os.path.join(pasta_base, f"{num:03d}")
     os.makedirs(pasta, exist_ok=True)
     if tipo == "ache":
-        par = rng.choice(PARES)
+        par = escolhe_par(rng, pasta_base, num)
         _, _, (l, c) = reel_ache(par, rng, num, pasta)
         resposta, legenda = f"'{par[1]}' linha {l}, coluna {c}", legenda_ache(par[0], par[1], l, c)
     elif tipo == "formas":
@@ -464,20 +494,22 @@ def gera_um(num, pasta_base):
         for termos, res in dd["eqs"]:
             assert avalia(termos, v) == res
         assert avalia(dd["pergunta"], v) == dd["resposta"]
-        reels.reel_formas(dd, num, pasta)
+        reels.reel_formas(dd, num, pasta, SEGUNDOS_REEL)
         resposta, legenda = f"circulo={dd['a']} quadrado={dd['b']} triangulo={dd['c']} estrela={dd['d']} -> {dd['resposta']}", legenda_reel("formas")
     elif tipo == "triangulos":
         dt = reels.gera_triangulos(rng, num // 3)
         for a_, b_, c_, v_ in dt["tri"]:
             assert reels.REGRAS_TRI[(num // 3) % len(reels.REGRAS_TRI)][0](a_, b_, c_) == v_
-        reels.reel_triangulos(dt, num, pasta)
+        reels.reel_triangulos(dt, num, pasta, SEGUNDOS_REEL)
         resposta, legenda = f"{dt['resposta']} ({dt['regra']})", legenda_reel("triangulos")
     else:
         tipos = gera_sequencia(rng)
         seq, dica, regra, nome = tipos[(num // 7) % len(tipos)]
-        reels.reel_sequencia(seq, dica, regra, num, pasta)
+        reels.reel_sequencia(seq, dica, regra, num, pasta, SEGUNDOS_REEL)
         resposta, legenda = f"{seq} ({nome})", legenda_reel("seq")
     item = dict(num=num, tipo="reel", desafio=tipo, arquivos=["reel.mp4"], resposta=resposta, legenda=legenda)
+    if tipo == "ache":
+        item["par"] = list(par)
     with open(os.path.join(pasta, "post.json"), "w") as fh:
         json.dump(item, fh, ensure_ascii=False, indent=2)
     return item

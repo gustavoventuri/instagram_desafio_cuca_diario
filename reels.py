@@ -158,7 +158,7 @@ def reel_triangulos(dados, num, pasta, segundos=15):
         if revela:
             cabecalho(img, num, f"Resposta: {dados['resposta']}", f"Regra: {dados['regra']}")
         else:
-            cabecalho(img, num, "Qual número falta?", "Só gênios acham em 15 segundos")
+            cabecalho(img, num, "Qual número falta?", f"Só gênios acham em {segundos} segundos")
         d = cartao(img, CARD)
         for k, ((a, b, c, v), (x, y)) in enumerate(zip(dados["tri"], centros)):
             if k == 3:
