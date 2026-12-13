@@ -80,7 +80,9 @@ def monta(item, num, pasta):
     frames = os.path.join(pasta, "frames")
     os.makedirs(frames, exist_ok=True)
     n_linhas = len(item["explicacao"])
-    t_perg, t_linha, t_fim_extra = 3.5, 3.2, 2.5
+    # 13/12/2026: desde a #011 o tempo medio assistido ficou em 2-4 s, ou seja, a maioria saia ainda na pergunta (3,5 s).
+    # A resposta passa a entrar aos 2,5 s.
+    t_perg, t_linha, t_fim_extra = 2.5, 3.2, 2.5
     t_fim = t_perg + n_linhas * t_linha + t_fim_extra
     cache = {}
     for i in range(int(t_fim * FPS)):

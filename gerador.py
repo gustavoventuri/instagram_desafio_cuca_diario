@@ -235,6 +235,8 @@ def gera_sequencia(rng):
     tipos.append((seq, "Olhe os números pulando um.", f"São duas sequências intercaladas: {x0}, {x0+k}, {x0+2*k}... (+{k}) e {y0}, {2*y0}, {4*y0}... (×2).", "intercalada"))
     # 2) alterna x2 e -k
     k = rng.randint(1, 5); s0 = rng.randint(2, 6)
+    if k >= s0:  # com k = s0 a sequencia so repete (5, 10, 5, 10...); com k > s0 ela encolhe
+        s0 = k + rng.randint(1, 3)
     seq = [s0]
     for i in range(6):
         seq.append(seq[-1] * 2 if i % 2 == 0 else seq[-1] - k)
@@ -435,7 +437,16 @@ def legenda_seq():
 # ---------------------------------------------------------------- 1 post por vez (usado pelo robo)
 # 06/12/2026: "ache" tem mais views, mais comentarios e a melhor retencao (63% contra 25-30% de formas/triangulos),
 # entao passa de 2 para 3 dias por semana; "formas" (menos views e retencao) cai de 2 para 1. Sem dois tipos iguais seguidos.
-PLANO_SEMANAL = ["ache", "triangulos", "seq", "ache", "formas", "ache", "triangulos"]
+# 13/12/2026: "formas" ficou em ultimo em tudo (5 posts: 111 views, 24% de retencao, 0 comentarios) e o unico com
+# cronometro de 10 s (#018) foi o pior (2,9 s assistidos). Sai do plano; a vaga vai para "seq" (#011: 140 views, 8 s assistidos).
+PLANO_SEMANAL = ["ache", "triangulos", "seq", "ache", "seq", "ache", "triangulos"]
+
+
+def ordem_do_tipo(num, tipo):
+    """Quantos posts do mesmo tipo vieram antes de `num` no plano. Usado para girar as regras de triangulos e
+    sequencias: posts seguidos do mesmo tipo nunca repetem a regra (antes, num // 3 dava a mesma regra a #027 e #029)."""
+    por_semana = PLANO_SEMANAL.count(tipo)
+    return (num // len(PLANO_SEMANAL)) * por_semana + PLANO_SEMANAL[: num % len(PLANO_SEMANAL)].count(tipo)
 
 # Cronometro dos Reels de formas/triangulos/seq. O tempo medio assistido fica em ~5-6 s em qualquer duracao,
 # entao 15 s de espera deixavam a revelacao longe demais (06/12/2026: 15 -> 10 s).
@@ -497,14 +508,15 @@ def gera_um(num, pasta_base):
         reels.reel_formas(dd, num, pasta, SEGUNDOS_REEL)
         resposta, legenda = f"circulo={dd['a']} quadrado={dd['b']} triangulo={dd['c']} estrela={dd['d']} -> {dd['resposta']}", legenda_reel("formas")
     elif tipo == "triangulos":
-        dt = reels.gera_triangulos(rng, num // 3)
+        idx = ordem_do_tipo(num, "triangulos") + 1  # +1: continua a rotacao de onde o #022 parou (regra 1)
+        dt = reels.gera_triangulos(rng, idx)
         for a_, b_, c_, v_ in dt["tri"]:
-            assert reels.REGRAS_TRI[(num // 3) % len(reels.REGRAS_TRI)][0](a_, b_, c_) == v_
+            assert reels.REGRAS_TRI[idx % len(reels.REGRAS_TRI)][0](a_, b_, c_) == v_
         reels.reel_triangulos(dt, num, pasta, SEGUNDOS_REEL)
         resposta, legenda = f"{dt['resposta']} ({dt['regra']})", legenda_reel("triangulos")
     else:
         tipos = gera_sequencia(rng)
-        seq, dica, regra, nome = tipos[(num // 7) % len(tipos)]
+        seq, dica, regra, nome = tipos[ordem_do_tipo(num, "seq") % len(tipos)]
         reels.reel_sequencia(seq, dica, regra, num, pasta, SEGUNDOS_REEL)
         resposta, legenda = f"{seq} ({nome})", legenda_reel("seq")
     item = dict(num=num, tipo="reel", desafio=tipo, arquivos=["reel.mp4"], resposta=resposta, legenda=legenda)
