@@ -1,0 +1,80 @@
+[
+ {
+  "emoji": "☀️",
+  "pergunta": "Quantas Terras cabem dentro do Sol?",
+  "resposta": "Cerca de 1,3 milhão!",
+  "explicacao": [
+   "O Sol é tão grande que seu volume equivale ao de 1,3 milhão de Terras.",
+   "Em massa, ele pesa mais do que 330 mil planetas iguais ao nosso.",
+   "E mesmo assim ele é só uma estrela de tamanho médio no Universo."
+  ],
+  "fonte": "NASA Science",
+  "fonte_url": "https://science.nasa.gov/sun/facts/",
+  "legenda": "Você imaginava que o Sol era tão gigante? ☀️ Conta aqui nos comentários 👇"
+ },
+ {
+  "emoji": "🐨",
+  "pergunta": "Coala tem impressão digital?",
+  "resposta": "Tem, igual à nossa!",
+  "explicacao": [
+   "Os coalas têm digitais com laços e espirais muito parecidos com os humanos.",
+   "Nem com microscópio é fácil diferenciar a digital de um coala da nossa.",
+   "Elas surgiram de forma independente e ajudam a segurar galhos e folhas."
+  ],
+  "fonte": "PBS NOVA",
+  "fonte_url": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints/",
+  "legenda": "Que bicho curioso! 🐨 Marca alguém que ama coalas 👇"
+ },
+ {
+  "emoji": "💅",
+  "pergunta": "Unha da mão cresce mais rápido?",
+  "resposta": "Cresce, e bem mais!",
+  "explicacao": [
+   "A unha da mão cresce cerca de 3 milímetros por mês.",
+   "A unha do pé cresce só uns 1,5 milímetro no mesmo tempo, a metade.",
+   "Por isso uma unha do pé pode levar mais de um ano para crescer inteira."
+  ],
+  "fonte": "Cleveland Clinic",
+  "fonte_url": "https://my.clevelandclinic.org/health/body/nail-anatomy",
+  "legenda": "Você já tinha reparado nisso? 💅 Comenta aqui o que achou 👇"
+ },
+ {
+  "emoji": "🏺",
+  "pergunta": "Cleópatra viu as pirâmides novas?",
+  "resposta": "Não, eram antigas!",
+  "explicacao": [
+   "A Grande Pirâmide de Gizé foi construída por volta de 2560 a.C.",
+   "Cleópatra morreu em 30 a.C., uns 2.500 anos depois da obra.",
+   "Ela viveu mais perto da chegada à Lua, em 1969, do que da pirâmide!"
+  ],
+  "fonte": "WorldAtlas",
+  "fonte_url": "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html",
+  "legenda": "Essa bagunçou a sua noção de tempo? 🤯 Marca aquele amigo que ama história 👇"
+ },
+ {
+  "emoji": "🚀",
+  "pergunta": "Dá para ouvir uma explosão no espaço?",
+  "resposta": "Não, é silêncio!",
+  "explicacao": [
+   "O som é uma vibração que precisa de ar, água ou outra matéria para viajar.",
+   "O espaço é quase vazio, então o som não tem por onde se espalhar.",
+   "Por isso os astronautas usam rádio, que funciona mesmo no vácuo."
+  ],
+  "fonte": "Smithsonian (Air and Space)",
+  "fonte_url": "https://howthingsfly.si.edu/ask-an-explainer/how-does-sound-travel-space",
+  "legenda": "Os filmes enganaram você também? 🚀 Comenta aqui o seu palpite 👇"
+ },
+ {
+  "emoji": "🌊",
+  "pergunta": "Qual rio leva mais água ao mar?",
+  "resposta": "O Amazonas!",
+  "explicacao": [
+   "Nenhum rio do mundo despeja tanta água no oceano quanto o Amazonas.",
+   "Ele carrega uns 15% de toda a água doce que os rios levam ao mar.",
+   "Sua vazão é mais de quatro vezes maior que a do Congo, o segundo."
+  ],
+  "fonte": "USGS",
+  "fonte_url": "https://www.usgs.gov/publications/amazon-measuring-a-mighty-river",
+  "legenda": "Orgulho brasileiro! 🌊 Marca alguém que precisa saber disso 👇"
+ }
+]
