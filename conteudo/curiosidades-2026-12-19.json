@@ -1,0 +1,80 @@
+[
+  {
+    "emoji": "🐦",
+    "pergunta": "Beija-flor consegue voar de ré?",
+    "resposta": "Consegue, sim!",
+    "explicacao": [
+      "O beija-flor bate as asas tão rápido que consegue parar no ar.",
+      "Ele gira as asas nos ombros e voa para trás, para os lados e para cima.",
+      "Assim ele sai da flor sem se virar, igual a um pequeno drone."
+    ],
+    "fonte": "Smithsonian",
+    "fonte_url": "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2022/09/02/four-reasons-why-there-is-more-to-hummingbirds-than-meets-the-eye/",
+    "legenda": "Que piloto, hein? 🐦 Marca aqui alguém que ama passarinhos 👇"
+  },
+  {
+    "emoji": "📏",
+    "pergunta": "Somos mais altos de manhã?",
+    "resposta": "Somos, um pouquinho!",
+    "explicacao": [
+      "Entre as vértebras existem discos macios, cheios de água.",
+      "De pé, o peso do corpo aperta esses discos e eles perdem um pouco de líquido.",
+      "Deitados, eles se recuperam: de manhã somos até 2 cm mais altos."
+    ],
+    "fonte": "Universidade de Manchester",
+    "fonte_url": "https://www.manchester.ac.uk/discover/news/back-pain-link-to-24-hour-body-clock-revealed/",
+    "legenda": "Já tinha reparado nisso? 📏 Conta pra gente nos comentários 👇"
+  },
+  {
+    "emoji": "🔴",
+    "pergunta": "Quantas luas tem Marte?",
+    "resposta": "Duas luas!",
+    "explicacao": [
+      "As luas de Marte se chamam Fobos e Deimos e são pequenas e irregulares.",
+      "Fobos é a maior e é a lua que orbita mais perto do seu planeta.",
+      "As duas foram descobertas em 1877 pelo astrônomo Asaph Hall."
+    ],
+    "fonte": "NASA Science",
+    "fonte_url": "https://science.nasa.gov/mars/moons/facts/",
+    "legenda": "Você sabia o nome delas? 🔴 Comenta aqui qual planeta você quer ver no próximo 👇"
+  },
+  {
+    "emoji": "🍿",
+    "pergunta": "Por que a pipoca estoura?",
+    "resposta": "Por causa do vapor!",
+    "explicacao": [
+      "Dentro de cada grão de milho existe um pouquinho de água.",
+      "No calor, essa água vira vapor e a casca dura segura a pressão.",
+      "Quando a casca não aguenta, ela estoura e o amido vira a pipoca."
+    ],
+    "fonte": "Scientific American",
+    "fonte_url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn/",
+    "legenda": "Bateu vontade de pipoca? 🍿 Marca quem divide o balde com você 👇"
+  },
+  {
+    "emoji": "🪖",
+    "pergunta": "Viking usava capacete com chifre?",
+    "resposta": "Não usava!",
+    "explicacao": [
+      "Não há nenhuma prova de que os vikings usavam capacetes com chifres.",
+      "A ideia ficou famosa em 1876, com os figurinos de uma ópera de Wagner.",
+      "Os capacetes com chifres achados na Dinamarca são bem mais antigos."
+    ],
+    "fonte": "Smithsonian",
+    "fonte_url": "https://www.smithsonianmag.com/smart-news/iconic-viking-horned-helmets-actually-3000-years-old-180979339/",
+    "legenda": "Você também achava que tinha chifre? 🪖 Conta aqui nos comentários 👇"
+  },
+  {
+    "emoji": "🧊",
+    "pergunta": "Por que o gelo boia na água?",
+    "resposta": "É menos denso!",
+    "explicacao": [
+      "Quando a água congela, as moléculas se organizam numa rede mais espaçada.",
+      "Por isso o mesmo volume de gelo pesa cerca de 10% menos que o de água.",
+      "É por isso que só uma pontinha do iceberg fica acima da água."
+    ],
+    "fonte": "USGS",
+    "fonte_url": "https://www.usgs.gov/water-science-school/science/water-density",
+    "legenda": "Repara nisso no próximo copo gelado 🧊 Marca alguém curioso 👇"
+  }
+]
