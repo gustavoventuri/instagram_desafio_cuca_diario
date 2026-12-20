@@ -58,6 +58,10 @@ def monta_reel(desafio, resposta, segundos, dica, pasta):
             d.text((540, 1650), f"{restante}s", font=f_seg, fill=BRANCO, anchor="ma")
             if t >= t_dica:
                 d.text((540, 1735), txt_dica, font=f_dica, fill=AMARELO, anchor="ma")
+            else:
+                # 20/12/2026: "seq" teve 0 comentarios em 3 posts; pede o palpite enquanto a pessoa ainda pensa
+                d.text((540, 1735), "Comente sua resposta antes do tempo acabar!", font=fonte("Bold", 42),
+                       fill=(230, 222, 255), anchor="ma")
         else:
             img = resposta
         img.save(os.path.join(frames, f"{i:04d}.jpg"), quality=90)

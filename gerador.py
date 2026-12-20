@@ -246,10 +246,11 @@ def gera_sequencia(rng):
     seq = [(i + off) ** 2 + sinal * (i + off) for i in range(7)]
     tipos.append((seq, "Pense em quadrados perfeitos.", f"É n² {'+' if sinal > 0 else '−'} n: começando em n = {off}.", "quadrado mais n"))
     # 4) cada termo = anterior x2 - posicao
-    s0 = rng.randint(3, 6)
+    s0 = rng.randint(4, 6)  # 20/12/2026: com s0 = 3 a regra vira so +1 (3, 4, 5, 6...), obvia demais
     seq = [s0]
     for i in range(2, 8):
         seq.append(seq[-1] * 2 - i)
+    assert len({b - a for a, b in zip(seq, seq[1:])}) > 1
     tipos.append((seq, "Dobre e depois tire algo que cresce.", "Cada número = anterior × 2 − (posição dele): ×2−2, ×2−3, ×2−4...", "dobro menos posicao"))
     # 5) soma dos dois anteriores + 1
     a0, b0 = rng.randint(1, 3), rng.randint(2, 4)
@@ -259,6 +260,8 @@ def gera_sequencia(rng):
     tipos.append((seq, "Olhe para os dois anteriores.", "Cada número = soma dos dois anteriores + 1.", "fibonacci mais um"))
     # 6) soma os digitos ao proprio numero
     s0 = rng.randint(11, 29)
+    if s0 % 9 == 0:  # multiplos de 9 dao so +9 (18, 27, 36...)
+        s0 += 1
     seq = [s0]
     while len(seq) < 7:
         seq.append(seq[-1] + sum(int(c) for c in str(seq[-1])))
@@ -450,7 +453,9 @@ def ordem_do_tipo(num, tipo):
 
 # Cronometro dos Reels de formas/triangulos/seq. O tempo medio assistido fica em ~5-6 s em qualquer duracao,
 # entao 15 s de espera deixavam a revelacao longe demais (06/12/2026: 15 -> 10 s).
-SEGUNDOS_REEL = 10
+# 20/12/2026: com 10 s o tempo medio continuou igual (triangulos 5,8 s; seq 7,4 s) e a revelacao (11 s) segue depois
+# da saida da maioria. O "ache" (revelacao aos 6 s) tem 60% de retencao contra 37-48%. 10 -> 8 s.
+SEGUNDOS_REEL = 8
 
 
 def alvos_recentes(pasta_base, num, janela=14):
