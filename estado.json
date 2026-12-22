@@ -1,5 +1,5 @@
 {
-  "proximo": 32,
+  "proximo": 33,
   "publicados": [
     {
       "num": 1,
@@ -563,6 +563,16 @@
       "media_id": "18130406620720701",
       "link": "https://www.instagram.com/reel/DhQTdLbOarG/",
       "quando": "2026-12-22T14:49:13Z",
+      "via": "api"
+    },
+    {
+      "num": 32,
+      "serie": "desafios",
+      "tipo": "reel",
+      "desafio": "seq",
+      "media_id": "17920175139570225",
+      "link": "https://www.instagram.com/reel/DhRDyMnBGcO/",
+      "quando": "2026-12-22T21:51:25Z",
       "via": "api"
     }
   ],
