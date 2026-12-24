@@ -52,7 +52,8 @@ O log fica em `~/quebracuca/respostas.log`.
 Todo domingo, por volta das 21h, uma tarefa agendada do Claude analisa `diagnostico/metricas.csv`, cria 14 Reels novos
 (7 para as 11:43, em `docs/curiosidades/`, e 7 para as 18:47, em `docs/media/`) e faz commit direto na `main`.
 O GitHub Actions publica 2 por dia. Os Reels são animados, feitos com `motion/` (regras de estilo em `motion/README.md`).
-Para tirar um post, substitua ou apague a pasta dele antes do horário (se apagar, o robô gera um reserva simples no lugar).
+Para tirar um post, substitua a pasta dele antes do horário. Se apagar uma pasta de `docs/media/`, o robô gera um reserva
+simples no lugar; se apagar uma de `docs/curiosidades/`, a publicação das 11:43 para até a pasta voltar.
 
 ## YouTube Shorts
 
