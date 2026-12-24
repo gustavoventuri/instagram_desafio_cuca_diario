@@ -102,6 +102,15 @@ jobs:
           if [ -z "$MEDIA_BASE_URL" ]; then export MEDIA_BASE_URL="https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@$(git rev-parse HEAD)/docs"; fi
           if [ "$SERIE" = "youtube" ]; then python youtube.py; else python publicar.py publicar; fi
 
+      - name: Comentar solucoes e responder comentarios
+        if: always() && steps.cfg.outputs.ok == 'true' && env.SERIE != 'youtube'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: python comentarios.py
+
       - name: Atualizar estatisticas
         if: always() && steps.cfg.outputs.ok == 'true'
         continue-on-error: true

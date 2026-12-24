@@ -38,6 +38,10 @@ Ficam na pasta `celular/` e rodam no Termux do celular servidor, usando o Mule (
 - **Marcação:** toda resposta começa com `@conta` da pessoa.
 - **Filtros:** spam, links, ofensas e política são ignorados. Se o Mule gerar algo estranho, o robô usa uma frase pronta.
 
+Depois da 7ª hora, quem cuida é o GitHub Actions (`comentarios.py`, em cada execução de `publicar.yml`): responde com
+incentivo quem ficou sem resposta (até 72 h) e, no dia seguinte ao post, comenta a solução quando o `post.json` tem o
+campo `solucao`. A API do Instagram não fixa comentários: isso é manual.
+
 Instalação no Termux:
 ```
 curl -fsSL https://raw.githubusercontent.com/gustavoventuri/instagram_desafio_cuca_diario/main/celular/instalar.sh | bash

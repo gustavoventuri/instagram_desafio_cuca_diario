@@ -198,6 +198,8 @@ def publicar():
     e["publicados"].append(dict(num=num, serie=SERIE, tipo=post["tipo"], desafio=post.get("desafio", SERIE),
                                 media_id=mid, link=link,
                                 quando=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), via="api"))
+    if post.get("solucao"):  # comentada no dia seguinte pelo comentarios.py
+        e["publicados"][-1]["solucao"] = post["solucao"]
     e[CHAVE_PROXIMO] = num + 1
     salva_estado(e)
     print(f"publicado {SERIE} #{num:03d}: {link}")

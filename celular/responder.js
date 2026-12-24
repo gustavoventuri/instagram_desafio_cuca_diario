@@ -178,7 +178,7 @@ async function principal () {
       if ((c.replies?.data || []).some(r => r.username === conta)) continue
       const motivo = ignorar(c.text || '')
       if (motivo) { log(`#${p.num} ignorado (${motivo}) @${c.username}: ${JSON.stringify((c.text || '').slice(0, 60))}`); continue }
-      if (p.serie !== 'curiosidades' && pareceResposta(c.text)) {
+      if ((p.desafio || p.serie) !== 'curiosidades' && pareceResposta(c.text)) {
         const resp = marca(c.username, PALPITES[Math.floor(Math.random() * PALPITES.length)])
         await ig('POST', `${c.id}/replies`, { message: resp })
         log(`#${p.num} respondeu palpite @${c.username}: ${JSON.stringify((c.text || '').slice(0, 60))} -> ${JSON.stringify(resp)}`)
@@ -188,7 +188,7 @@ async function principal () {
       }
       await ligaMule()
       let resp = ''
-      try { resp = await mule(c.username, c.text || '', p.serie) } catch (e) { log(`Mule falhou: ${e.message}`) }
+      try { resp = await mule(c.username, c.text || '', p.desafio || p.serie) } catch (e) { log(`Mule falhou: ${e.message}`) }
       if (!resp || resp.length < 8 || PROIBIDO.test(resp)) resp = RESERVAS[Math.floor(Math.random() * RESERVAS.length)]
       resp = marca(c.username, resp)
       await ig('POST', `${c.id}/replies`, { message: resp })

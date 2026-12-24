@@ -13,4 +13,5 @@ Dependências: `pip install cairocffi cairosvg opencv-python-headless numpy`, ff
 6. Um visual próprio por Reel (paleta e cenário). Não repetir a mesma mecânica na mesma semana.
 7. Texto importante entre y=250 e y=1550 (o resto fica sob os botões do Instagram). Nenhum personagem de marca ou filme.
 8. Sem piscar a tela inteira. Trilha e efeitos só do `motor.py` (originais).
-9. Quando a resposta não aparece no vídeo, a legenda diz que ela sai nos comentários no dia seguinte.
+9. Quando a resposta não aparece no vídeo, a legenda diz que ela sai nos comentários no dia seguinte, e o `post.json` leva o
+   campo `solucao` (uma frase curta, ex.: "o presente parou no gorro 3! 🎁"). O robô comenta sozinho.
