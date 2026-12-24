@@ -47,15 +47,12 @@ tmux new-session -d -s quebracuca ~/quebracuca/laco.sh
 ```
 O log fica em `~/quebracuca/respostas.log`.
 
-## Rotina semanal com aprovação
+## Rotina semanal (domingo à noite)
 
-Todo domingo às 16:41, uma tarefa agendada do Claude:
-
-1. analisa `diagnostico/metricas.csv` (views, tempo médio assistido e interações por série e por tipo de desafio) e ajusta o gerador quando os números mostram um caminho melhor;
-2. pesquisa e confere 7 curiosidades (`conteudo/curiosidades-*.json`), gera 7 desafios e monta 7 Shorts de cerca de 1 minuto;
-3. abre um **Pull Request** `semana-AAAA-MM-DD` com prévias de cada vídeo e o relatório da semana.
-
-**Aprovar = fazer o merge do Pull Request.** O robô só publica o que está na `main`. Se a semana não for aprovada, nada novo é publicado: a série para e o motivo fica em `diagnostico/ultimo_erro.txt`. Para o robô voltar a gerar desafios sozinho, sem aprovação, crie a variável `AUTO_GERAR=true`.
+Todo domingo, por volta das 21h, uma tarefa agendada do Claude analisa `diagnostico/metricas.csv`, cria 14 Reels novos
+(7 para as 11:43, em `docs/curiosidades/`, e 7 para as 18:47, em `docs/media/`) e faz commit direto na `main`.
+O GitHub Actions publica 2 por dia. Os Reels são animados, feitos com `motion/` (regras de estilo em `motion/README.md`).
+Para tirar um post, substitua ou apague a pasta dele antes do horário (se apagar, o robô gera um reserva simples no lugar).
 
 ## YouTube Shorts
 

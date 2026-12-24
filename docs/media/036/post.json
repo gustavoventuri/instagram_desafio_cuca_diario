@@ -1,10 +1,10 @@
 {
   "num": 36,
   "tipo": "reel",
-  "desafio": "triangulos",
+  "desafio": "corrida",
   "arquivos": [
     "reel.mp4"
   ],
-  "resposta": "75 ((topo + esquerda) × direita − topo)",
-  "legenda": "Qual número falta no último triângulo? 🔺 Os 3 primeiros seguem a mesma regra.\n\nComente sua resposta antes do fim do vídeo 👇\nMarca o amigo mais inteligente que você conhece.\n\nSiga @quebra.cuca.diario para 1 desafio novo por dia 🧩\n\n#desafio #enigma #quebracabeca #testedelogica #raciociniologico"
+  "resposta": "Caracol",
+  "legenda": "Escolha 1 e não mude: coelho, cachorro, tartaruga ou caracol? 🏁\n\nComenta quem você escolheu ANTES da largada e manda pra alguém tentar também.\n\nSiga @quebra.cuca.diario para 1 desafio novo por dia 🧩\n\n#desafio #corrida #quemganha #diversao #jogos"
 }

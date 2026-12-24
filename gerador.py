@@ -442,7 +442,9 @@ def legenda_seq():
 # entao passa de 2 para 3 dias por semana; "formas" (menos views e retencao) cai de 2 para 1. Sem dois tipos iguais seguidos.
 # 13/12/2026: "formas" ficou em ultimo em tudo (5 posts: 111 views, 24% de retencao, 0 comentarios) e o unico com
 # cronometro de 10 s (#018) foi o pior (2,9 s assistidos). Sai do plano; a vaga vai para "seq" (#011: 140 views, 8 s assistidos).
-PLANO_SEMANAL = ["ache", "triangulos", "seq", "ache", "seq", "ache", "triangulos"]
+# 23/12/2026: o Gustavo nao gostou dos triangulos (parecem complicados ao ver). Sairam do plano. Este gerador agora e so
+# reserva, para quando faltar post na fila: os Reels da semana sao feitos com motion/.
+PLANO_SEMANAL = ["ache", "seq", "ache", "seq", "ache", "seq", "ache"]
 
 
 def ordem_do_tipo(num, tipo):
