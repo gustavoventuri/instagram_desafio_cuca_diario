@@ -1,5 +1,5 @@
 {
-  "proximo": 34,
+  "proximo": 35,
   "publicados": [
     {
       "num": 1,
@@ -604,6 +604,17 @@
       "link": "https://www.instagram.com/reel/DhVdPx5zdqs/",
       "quando": "2026-12-24T14:50:55Z",
       "via": "api"
+    },
+    {
+      "num": 34,
+      "serie": "desafios",
+      "tipo": "reel",
+      "desafio": "siga",
+      "media_id": "18017763590768505",
+      "link": "https://www.instagram.com/reel/DhWNYlhNU8o/",
+      "quando": "2026-12-24T21:51:35Z",
+      "via": "api",
+      "solucao": "o presente parou no gorro 3! 🎁"
     }
   ],
   "proximo_curiosidades": 30
