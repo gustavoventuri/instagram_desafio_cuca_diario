@@ -1,5 +1,8 @@
 token ok - conta @quebra.cuca.diario (id 17841454266467193)
-proximo post: #002
+proximo desafio: #034 | proxima curiosidade: #029
 codigo_saida=0
+--- comentarios (simulacao, nao comenta nada)
+SIMULACAO posts=5 solucoes=0 incentivos=0 ignorados=0 erros=0
+permissoes: ['instagram_basic', 'instagram_content_publish', 'instagram_manage_comments', 'instagram_manage_contents', 'instagram_manage_insights', 'instagram_manage_messages', 'public_profile']
 tem_token=sim tem_id=sim
-Sun Nov 22 01:44:09 UTC 2026
+Thu Dec 24 01:20:14 UTC 2026
