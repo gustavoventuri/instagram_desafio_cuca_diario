@@ -615,7 +615,17 @@
       "quando": "2026-12-24T21:51:35Z",
       "via": "api",
       "solucao": "o presente parou no gorro 3! 🎁"
+    },
+    {
+      "num": 30,
+      "serie": "curiosidades",
+      "tipo": "reel",
+      "desafio": "curiosidades",
+      "media_id": "18123630851087635",
+      "link": "https://www.instagram.com/reel/DhYBUPaBw4r/",
+      "quando": "2026-12-25T14:44:35Z",
+      "via": "api"
     }
   ],
-  "proximo_curiosidades": 30
+  "proximo_curiosidades": 31
 }
