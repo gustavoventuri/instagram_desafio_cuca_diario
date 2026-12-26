@@ -636,7 +636,17 @@
       "link": "https://www.instagram.com/reel/DhYyu5rxphe/",
       "quando": "2026-12-25T21:56:26Z",
       "via": "api"
+    },
+    {
+      "num": 31,
+      "serie": "curiosidades",
+      "tipo": "reel",
+      "desafio": "curiosidades",
+      "media_id": "17870906424684009",
+      "link": "https://www.instagram.com/reel/DhamoKMhBZo/",
+      "quando": "2026-12-26T14:49:08Z",
+      "via": "api"
     }
   ],
-  "proximo_curiosidades": 31
+  "proximo_curiosidades": 32
 }
