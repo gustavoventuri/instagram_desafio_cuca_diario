@@ -1,5 +1,5 @@
 {
-  "proximo": 37,
+  "proximo": 38,
   "publicados": [
     {
       "num": 1,
@@ -666,6 +666,17 @@
       "link": "https://www.instagram.com/reel/DhdMEByo0J3/",
       "quando": "2026-12-27T14:54:36Z",
       "via": "api"
+    },
+    {
+      "num": 37,
+      "serie": "desafios",
+      "tipo": "reel",
+      "desafio": "memoria",
+      "media_id": "18123320786121616",
+      "link": "https://www.instagram.com/reel/Dhd8KGCRZiw/",
+      "quando": "2026-12-27T21:54:57Z",
+      "via": "api",
+      "solucao": "quem sumiu foi a chave! 🔑"
     }
   ],
   "proximo_curiosidades": 33
