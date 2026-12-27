@@ -1,0 +1,106 @@
+[
+  {
+    "emoji": "🌊",
+    "pergunta": "Água-viva tem cérebro?",
+    "resposta": "Não tem!",
+    "explicacao": [
+      "Ela também não tem coração nem sangue, e cerca de 95% do corpo é água.",
+      "No lugar do cérebro, uma rede de nervos se espalha pelo corpo todo.",
+      "Com essa rede ela percebe luz, cheiros e toques, e reage a eles."
+    ],
+    "fonte": "NOAA",
+    "fonte_url": "https://oceanservice.noaa.gov/facts/jellyfish.html",
+    "legenda": "Sem cérebro e vivendo muito bem 🌊 Marca aquele amigo que vai se identificar 😂"
+  },
+  {
+    "emoji": "🌶️",
+    "pergunta": "Por que a pimenta arde?",
+    "resposta": "Ela engana os nervos!",
+    "explicacao": [
+      "A capsaicina da pimenta ativa um sensor de calor que temos nos nervos.",
+      "É o mesmo sensor que dispara quando algo quente demais encosta na gente.",
+      "O cérebro recebe o aviso de queimadura, mesmo sem nada estar queimando."
+    ],
+    "fonte": "Prêmio Nobel",
+    "fonte_url": "https://www.nobelprize.org/prizes/medicine/2021/press-release/",
+    "legenda": "A descoberta desse sensor rendeu até Nobel 🌶️ Você encara pimenta forte ou foge? Conta aqui 👇"
+  },
+  {
+    "emoji": "🪐",
+    "pergunta": "Qual é o planeta mais quente?",
+    "resposta": "Vênus!",
+    "explicacao": [
+      "Mercúrio fica mais perto do Sol, mas quase não tem ar para segurar o calor.",
+      "Já Vênus tem uma atmosfera espessa de gás carbônico, que prende o calor.",
+      "A superfície chega a uns 467 °C, o suficiente para derreter chumbo."
+    ],
+    "fonte": "NASA",
+    "fonte_url": "https://science.nasa.gov/venus/venus-facts/",
+    "legenda": "Você também ia responder Mercúrio? 🪐 Conta aqui nos comentários 👇"
+  },
+  {
+    "emoji": "🖐️",
+    "pergunta": "Por que o dedo enruga na água?",
+    "resposta": "Os nervos mandam!",
+    "explicacao": [
+      "Depois de alguns minutos na água, os nervos contraem os vasos dos dedos.",
+      "Os vasos encolhem e puxam a pele para baixo, formando as rugas.",
+      "Prova disso: dedos com nervos lesionados podem não enrugar na água."
+    ],
+    "fonte": "The Conversation",
+    "fonte_url": "https://theconversation.com/why-do-fingers-get-wrinkly-after-a-long-bath-or-swim-a-biomedical-engineer-explains-204726",
+    "legenda": "Não é só a pele encharcada 🖐️ Marca quem só sai da piscina com o dedo enrugado 😂"
+  },
+  {
+    "emoji": "🏞️",
+    "pergunta": "Qual é o lago mais fundo do mundo?",
+    "resposta": "O Baikal, na Rússia!",
+    "explicacao": [
+      "Ele fica na Sibéria e passa de 1.600 metros de profundidade.",
+      "Guarda cerca de 20% da água doce não congelada da superfície do planeta.",
+      "É também o lago mais antigo do mundo, com uns 25 milhões de anos."
+    ],
+    "fonte": "UNESCO",
+    "fonte_url": "https://whc.unesco.org/en/list/754/",
+    "legenda": "Você teria coragem de nadar num lago tão fundo? 🏞️ Responde aqui 👇"
+  },
+  {
+    "emoji": "🏅",
+    "pergunta": "Arte já valeu medalha olímpica?",
+    "resposta": "Já, de 1912 a 1948!",
+    "explicacao": [
+      "Havia provas de pintura, escultura, música, literatura e arquitetura.",
+      "As obras precisavam ser inspiradas no esporte, e um júri dava as medalhas.",
+      "Depois de 1948, as provas foram trocadas por exposições sem competição."
+    ],
+    "fonte": "Scientific American",
+    "fonte_url": "https://www.scientificamerican.com/article/olympics-medals-to-artists/",
+    "legenda": "Imagina ganhar ouro olímpico com um quadro 🏅 Marca aquele amigo artista 🎨"
+  },
+  {
+    "emoji": "🍄",
+    "pergunta": "Cogumelo é planta?",
+    "resposta": "Não, é um fungo!",
+    "explicacao": [
+      "Os fungos têm um reino só deles, separado das plantas e dos animais.",
+      "Eles não fazem fotossíntese: tiram o alimento da matéria ao redor.",
+      "E são parentes mais próximos dos animais do que das plantas!"
+    ],
+    "fonte": "OpenStax Biology",
+    "fonte_url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi",
+    "legenda": "O cogumelo do strogonoff é mais seu parente do que da alface 🍄 Marca quem precisa saber disso 😂"
+  },
+  {
+    "emoji": "📱",
+    "pergunta": "Para que o QR Code foi criado?",
+    "resposta": "Rastrear autopeças!",
+    "explicacao": [
+      "Ele foi lançado em 1994 pela Denso, fabricante japonesa de autopeças.",
+      "O código de barras comum guardava pouca informação para o uso na fábrica.",
+      "QR vem de \"quick response\", ou resposta rápida, em inglês."
+    ],
+    "fonte": "IEEE Spectrum",
+    "fonte_url": "https://spectrum.ieee.org/how-a-board-game-and-skyscrapers-inspired-the-development-of-the-qr-code",
+    "legenda": "Das fábricas de carro para o cardápio do restaurante 📱 Você já sabia dessa? Conta aqui 👇"
+  }
+]
