@@ -677,7 +677,17 @@
       "quando": "2026-12-27T21:54:57Z",
       "via": "api",
       "solucao": "quem sumiu foi a chave! 🔑"
+    },
+    {
+      "num": 33,
+      "serie": "curiosidades",
+      "tipo": "reel",
+      "desafio": "curiosidades",
+      "media_id": "18152535364564782",
+      "link": "https://www.instagram.com/reel/DhfwVCOK8Ch/",
+      "quando": "2026-12-28T14:50:05Z",
+      "via": "api"
     }
   ],
-  "proximo_curiosidades": 33
+  "proximo_curiosidades": 34
 }
