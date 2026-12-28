@@ -1,5 +1,5 @@
 {
-  "proximo": 38,
+  "proximo": 39,
   "publicados": [
     {
       "num": 1,
@@ -676,7 +676,8 @@
       "link": "https://www.instagram.com/reel/Dhd8KGCRZiw/",
       "quando": "2026-12-27T21:54:57Z",
       "via": "api",
-      "solucao": "quem sumiu foi a chave! 🔑"
+      "solucao": "quem sumiu foi a chave! 🔑",
+      "solucao_em": "2026-12-28T21:51:14Z"
     },
     {
       "num": 33,
@@ -686,6 +687,16 @@
       "media_id": "18152535364564782",
       "link": "https://www.instagram.com/reel/DhfwVCOK8Ch/",
       "quando": "2026-12-28T14:50:05Z",
+      "via": "api"
+    },
+    {
+      "num": 38,
+      "serie": "desafios",
+      "tipo": "reel",
+      "desafio": "ilusao",
+      "media_id": "18151728817598750",
+      "link": "https://www.instagram.com/reel/DhgghPxutZh/",
+      "quando": "2026-12-28T21:51:14Z",
       "via": "api"
     }
   ],
