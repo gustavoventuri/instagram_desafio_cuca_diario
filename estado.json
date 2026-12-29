@@ -1,5 +1,5 @@
 {
-  "proximo": 39,
+  "proximo": 40,
   "publicados": [
     {
       "num": 1,
@@ -708,6 +708,17 @@
       "link": "https://www.instagram.com/reel/DhiVlhFuJAr/",
       "quando": "2026-12-29T14:54:08Z",
       "via": "api"
+    },
+    {
+      "num": 39,
+      "serie": "desafios",
+      "tipo": "reel",
+      "desafio": "onibus",
+      "media_id": "18004529319054941",
+      "link": "https://www.instagram.com/reel/DhjF5CyhXed/",
+      "quando": "2026-12-29T21:56:16Z",
+      "via": "api",
+      "solucao": "ficaram 3 passageiros no ônibus, ou 4 se você contou o motorista! 🚌"
     }
   ],
   "proximo_curiosidades": 35
