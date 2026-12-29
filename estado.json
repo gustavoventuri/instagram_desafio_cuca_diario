@@ -698,7 +698,17 @@
       "link": "https://www.instagram.com/reel/DhgghPxutZh/",
       "quando": "2026-12-28T21:51:14Z",
       "via": "api"
+    },
+    {
+      "num": 34,
+      "serie": "curiosidades",
+      "tipo": "reel",
+      "desafio": "fisica",
+      "media_id": "18471224965187190",
+      "link": "https://www.instagram.com/reel/DhiVlhFuJAr/",
+      "quando": "2026-12-29T14:54:08Z",
+      "via": "api"
     }
   ],
-  "proximo_curiosidades": 34
+  "proximo_curiosidades": 35
 }
