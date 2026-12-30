@@ -719,7 +719,17 @@
       "quando": "2026-12-29T21:56:16Z",
       "via": "api",
       "solucao": "ficaram 3 passageiros no ônibus, ou 4 se você contou o motorista! 🚌"
+    },
+    {
+      "num": 35,
+      "serie": "curiosidades",
+      "tipo": "reel",
+      "desafio": "intruso",
+      "media_id": "18500715463128312",
+      "link": "https://www.instagram.com/reel/Dhk50jUxQIZ/",
+      "quando": "2026-12-30T14:49:14Z",
+      "via": "api"
     }
   ],
-  "proximo_curiosidades": 35
+  "proximo_curiosidades": 36
 }
