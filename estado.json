@@ -1,5 +1,5 @@
 {
-  "proximo": 41,
+  "proximo": 42,
   "publicados": [
     {
       "num": 1,
@@ -750,6 +750,17 @@
       "link": "https://www.instagram.com/reel/DhnfIWIo2cz/",
       "quando": "2026-12-31T14:53:41Z",
       "via": "api"
+    },
+    {
+      "num": 41,
+      "serie": "desafios",
+      "tipo": "reel",
+      "desafio": "contagem",
+      "media_id": "18125003396077942",
+      "link": "https://www.instagram.com/reel/DhoPZ0nJFQ0/",
+      "quando": "2026-12-31T21:55:39Z",
+      "via": "api",
+      "solucao": "foram 6 fogos dourados! 🎆"
     }
   ],
   "proximo_curiosidades": 37
