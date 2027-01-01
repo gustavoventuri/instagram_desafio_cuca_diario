@@ -761,7 +761,17 @@
       "quando": "2026-12-31T21:55:39Z",
       "via": "api",
       "solucao": "foram 6 fogos dourados! 🎆"
+    },
+    {
+      "num": 37,
+      "serie": "curiosidades",
+      "tipo": "reel",
+      "desafio": "silhueta",
+      "media_id": "18152649760579690",
+      "link": "https://www.instagram.com/reel/DhqDWbJBD0_/",
+      "quando": "2027-01-01T14:48:29Z",
+      "via": "api"
     }
   ],
-  "proximo_curiosidades": 37
+  "proximo_curiosidades": 38
 }
