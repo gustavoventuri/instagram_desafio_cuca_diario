@@ -783,7 +783,17 @@
       "quando": "2027-01-01T21:49:44Z",
       "via": "api",
       "solucao": "a pérola parou na concha 3! 🦪"
+    },
+    {
+      "num": 38,
+      "serie": "curiosidades",
+      "tipo": "reel",
+      "desafio": "corrida",
+      "media_id": "17946993324407834",
+      "link": "https://www.instagram.com/reel/DhsotTHC2ve/",
+      "quando": "2027-01-02T14:53:48Z",
+      "via": "api"
     }
   ],
-  "proximo_curiosidades": 38
+  "proximo_curiosidades": 39
 }
